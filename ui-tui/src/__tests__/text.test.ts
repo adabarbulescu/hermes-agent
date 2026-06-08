@@ -8,6 +8,7 @@ import {
   estimateRows,
   estimateTokensRough,
   fmtK,
+  formatToolCall,
   hasAnsi,
   isToolTrailResultLine,
   lastCotTrailIndex,
@@ -19,6 +20,16 @@ import {
   stripAnsi,
   thinkingPreview
 } from '../lib/text.js'
+
+describe('formatToolCall', () => {
+  it('formats label with context', () => {
+    expect(formatToolCall('search_files', 'config.json')).toBe('Search Files("config.json")')
+  })
+
+  it('handles empty context', () => {
+    expect(formatToolCall('search_files')).toBe('Search Files')
+  })
+})
 
 describe('isToolTrailResultLine', () => {
   it('detects completion markers', () => {
